@@ -1,0 +1,6 @@
+{
+  "name": "AUREMIST Perfumery",
+  "description": "Luxury fragrance storefront and operations platform for Pakistan by VIRELEO — Find the notes that feel like you.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

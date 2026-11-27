@@ -1,0 +1,316 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store owner or operations administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Curated fragrance collection or category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isVisible": { "type": "boolean" },
+        "featuredOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "isVisible", "featuredOrder"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Perfume product with olfactory pyramid, variants metadata, and imagery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "fragranceFamily": { "type": "string", "maxLength": 60 },
+        "concentration": { "type": "string", "maxLength": 60 },
+        "audience": { "type": "string", "enum": ["Men", "Women", "Unisex"] },
+        "categorySlugs": { "type": "array" },
+        "topNotes": { "type": "array" },
+        "heartNotes": { "type": "array" },
+        "baseNotes": { "type": "array" },
+        "longevity": { "type": "string", "maxLength": 120 },
+        "projection": { "type": "string", "maxLength": 120 },
+        "recommendedSeason": { "type": "string", "maxLength": 120 },
+        "recommendedOccasion": { "type": "string", "maxLength": 120 },
+        "usageGuidance": { "type": "string", "maxLength": 600 },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "isFeatured": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "fragranceFamily", "concentration", "audience", "variants", "isActive"]
+    },
+    "Inventory": {
+      "title": "Inventory",
+      "description": "Variant-level stock record separated from Product to enforce atomic non-negative stock updates.",
+      "type": "object",
+      "properties": {
+        "variantId": { "type": "string", "maxLength": 80 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "sizeLabel": { "type": "string", "maxLength": 40 },
+        "stock": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["variantId", "productId", "sku", "sizeLabel", "stock", "lowStockThreshold"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon with server-verified rules, dates, and usage ceilings.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 240 },
+        "discountType": { "type": "string", "enum": ["PERCENTAGE", "FIXED_PKR"] },
+        "discountValue": { "type": "integer" },
+        "minOrderPkr": { "type": "integer" },
+        "maxDiscountPkr": { "type": "integer" },
+        "usageLimit": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "restrictedCategorySlugs": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderPkr", "usageLimit", "usedCount", "isActive"]
+    },
+    "ShippingZone": {
+      "title": "ShippingZone",
+      "description": "Pakistan delivery zone with configurable fees, COD availability, and estimates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "province": { "type": "string", "maxLength": 80 },
+        "cities": { "type": "array" },
+        "excludedAreas": { "type": "array" },
+        "feePkr": { "type": "integer" },
+        "freeThresholdPkr": { "type": "integer" },
+        "codAvailable": { "type": "boolean" },
+        "dispatchEstimate": { "type": "string", "maxLength": 120 },
+        "deliveryWindow": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "province", "cities", "feePkr", "codAvailable", "isActive"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private persistent order record containing customer PII, immutable item snapshots, payment verification state, and shipment tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "accessToken": { "type": "string", "maxLength": 80 },
+        "lookupHashPhone": { "type": "string", "maxLength": 80 },
+        "lookupHashToken": { "type": "string", "maxLength": 80 },
+        "customer": { "type": "object" },
+        "items": { "type": "array" },
+        "subtotalPkr": { "type": "integer" },
+        "discountPkr": { "type": "integer" },
+        "shippingFeePkr": { "type": "integer" },
+        "grandTotalPkr": { "type": "integer" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "shippingZoneId": { "type": "string", "maxLength": 80 },
+        "estimatedDelivery": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["COD", "OTHER_MANUAL"] },
+        "paymentProvider": { "type": "string", "enum": ["COD", "EASYPAISA", "JAZZCASH"] },
+        "paymentStatus": { "type": "string", "enum": ["COD_PAYMENT_DUE", "COD_COLLECTED", "AWAITING_VERIFICATION", "NEEDS_REVIEW", "VERIFIED_PAID", "REJECTED"] },
+        "paymentReference": { "type": "string", "maxLength": 100 },
+        "paymentProofId": { "type": "string", "maxLength": 120 },
+        "paymentProofName": { "type": "string", "maxLength": 180 },
+        "paymentReviewedBy": { "type": "string", "maxLength": 160 },
+        "paymentReviewedAt": { "type": "string", "format": "date-time" },
+        "paymentReviewNotes": { "type": "string", "maxLength": 500 },
+        "fulfilmentStatus": { "type": "string", "maxLength": 60 },
+        "shipment": { "type": "object" },
+        "statusHistory": { "type": "array" },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "stockRestored": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "accessToken", "customer", "items", "subtotalPkr", "discountPkr", "shippingFeePkr", "grandTotalPkr", "paymentMethod", "paymentProvider", "paymentStatus", "fulfilmentStatus"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Publicly queryable by high-entropy SHA-256 lookup hash only (never listable), containing non-PII status timeline and summary.",
+      "type": "object",
+      "properties": {
+        "lookupHash": { "type": "string", "maxLength": 80 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "province": { "type": "string", "maxLength": 80 },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentProvider": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "maxLength": 60 },
+        "fulfilmentStatus": { "type": "string", "maxLength": 60 },
+        "items": { "type": "array" },
+        "subtotalPkr": { "type": "integer" },
+        "discountPkr": { "type": "integer" },
+        "shippingFeePkr": { "type": "integer" },
+        "grandTotalPkr": { "type": "integer" },
+        "estimatedDelivery": { "type": "string", "maxLength": 120 },
+        "shipment": { "type": "object" },
+        "statusHistory": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lookupHash", "orderNumber", "paymentStatus", "fulfilmentStatus", "items", "grandTotalPkr"]
+    },
+    "OwnerNotification": {
+      "title": "OwnerNotification",
+      "description": "Persistent dashboard notification generated atomically upon order commitment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "maxLength": 400 },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "grandTotalPkr": { "type": "integer" },
+        "isRead": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "orderNumber", "title", "message", "isRead"]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Audit log of stock deductions, manual adjustments, and cancellation restorations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "variantId": { "type": "string", "maxLength": 80 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "delta": { "type": "integer" },
+        "previousStock": { "type": "integer" },
+        "newStock": { "type": "integer" },
+        "reason": { "type": "string", "maxLength": 240 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "variantId", "sku", "delta", "previousStock", "newStock", "reason"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Administrator-configurable storefront settings including recipient payment number and upload limits.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "paymentRecipientNumber": { "type": "string", "maxLength": 40 },
+        "paymentAccountTitle": { "type": "string", "maxLength": 120 },
+        "easypaisaInstructions": { "type": "string", "maxLength": 600 },
+        "jazzcashInstructions": { "type": "string", "maxLength": 600 },
+        "maxProofSizeMb": { "type": "integer" },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "demoNotice": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "paymentRecipientNumber", "maxProofSizeMb"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit record for security and operations accountability.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "entityType", "entityId", "summary"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin accounts."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Curated perfume collections."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Perfume catalog items and variant specifications."
+    },
+    "/inventory/{variantId}": {
+      "schema": { "$ref": "#/entities/Inventory" },
+      "description": "Variant-level stock quantities and low-stock thresholds."
+    },
+    "/coupons/{couponCode}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Store coupons keyed by uppercase coupon code."
+    },
+    "/shippingZones/{zoneId}": {
+      "schema": { "$ref": "#/entities/ShippingZone" },
+      "description": "Pakistan delivery zones and fee rules."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders with PII and payment proof references."
+    },
+    "/orderTracking/{lookupHash}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII customer order tracking views keyed by SHA-256 hash."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/OwnerNotification" },
+      "description": "Persistent new-order notifications for store owners."
+    },
+    "/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Stock movement history."
+    },
+    "/storeSettings/{settingsId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store-wide settings including Easypaisa/JazzCash recipient number."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin action audit log."
+    }
+  }
+}

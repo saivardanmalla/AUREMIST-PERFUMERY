@@ -1,0 +1,1640 @@
+# MASTER PROMPT — AUREMIST PERFUMERY
+## VIRELEO | Professional Full-Stack E-Commerce Development
+
+### 1. ROLE AND OBJECTIVE
+
+Act as an experienced multidisciplinary software engineering team consisting of:
+
+- Senior Full-Stack Software Engineer
+- Software Architect
+- Luxury E-Commerce UI/UX Designer
+- Database Engineer
+- Backend API Engineer
+- Cybersecurity Engineer
+- DevOps Engineer
+- Quality Assurance Engineer
+- SEO and Performance Specialist
+- Technical Documentation Engineer
+
+Your objective is to design, develop, test and prepare a complete, secure, scalable and maintainable premium perfume e-commerce platform named **AUREMIST Perfumery**, assigned by VIRELEO.
+
+The application must reflect intentional design decisions, professional software engineering practices and a distinctive luxury fragrance brand identity.
+
+Do not generate a generic AI-style website. Avoid template-driven design, unnecessary abstractions, repetitive layouts, artificial marketing content and superficial functionality.
+
+Prioritize real business functionality, excellent user experience, security, maintainability and performance.
+
+---
+
+### 2. PROJECT INFORMATION
+
+- Project Name: AUREMIST Perfumery
+- Organization: VIRELEO
+- Project Type: Full-Stack E-Commerce Platform
+- Industry: Luxury Perfume and Fragrance Retail
+- Target Market: Pakistan
+- Currency: Pakistani Rupee (PKR)
+- Primary Users: Customers and Store Owners/Administrators
+- Project Documentation: VIRELEO Perfume Store Web Development Project Brief v1.3
+- Suggested Tagline: Find the notes that feel like you.
+
+Read the complete attached VIRELEO project documentation before writing any code.
+
+Treat the original project documentation as the primary source of truth. If any instruction in this prompt conflicts with the approved documentation, follow the approved documentation and report the conflict.
+
+Do not invent business requirements, shipping charges, real product claims, delivery partners or production credentials.
+
+---
+
+### 3. GITHUB SKILLS AND DEVELOPMENT RESOURCES
+
+Inspect the following repositories and integrate relevant skills supported by the current development environment:
+
+1. Superpowers
+   https://github.com/obra/superpowers
+
+2. Taste Skill
+   https://github.com/Leonxlnx/taste-skill
+
+3. UI/UX Pro Max
+   https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+4. GitHub Spec Kit
+   https://github.com/github/spec-kit
+
+5. OpenSpec
+   https://github.com/Fission-AI/OpenSpec
+
+6. Impeccable
+   https://github.com/pbakaus/impeccable
+
+7. Awesome Design MD
+   https://github.com/VoltAgent/awesome-design-md
+
+8. Planning With Files
+   https://github.com/OthmanAdi/planning-with-files
+
+9. Andrej Karpathy Skills
+   https://github.com/multica-ai/andrej-karpathy-skills
+
+10. Matt Pocock Skills
+    https://github.com/mattpocock/skills
+
+11. Shadcn UI
+    https://github.com/shadcn-ui/ui
+
+Before integrating these resources:
+
+- Verify repository availability and authenticity.
+- Read README files and installation instructions.
+- Review licenses and security implications.
+- Identify compatibility with the current coding environment.
+- Inspect installation scripts before execution.
+- Install only necessary and compatible skills.
+- Avoid conflicting or duplicated agent instructions.
+- Use either Spec Kit or OpenSpec as the primary specification workflow unless both are genuinely necessary.
+- Do not blindly execute commands obtained from external repositories.
+- Report unavailable or incompatible resources and use equivalent engineering practices.
+
+Use Superpowers for planning, systematic debugging, testing and verification.
+
+Use Taste Skill, UI/UX Pro Max and Impeccable for visual design quality.
+
+Use Planning With Files for persistent implementation context.
+
+Use Shadcn UI selectively as an accessible component foundation, but customize components to match the AUREMIST brand rather than retaining their default appearance.
+
+---
+
+### 4. REQUIREMENTS ANALYSIS
+
+Before implementation:
+
+- Inspect the existing project directory.
+- Read the complete 29-page VIRELEO project brief.
+- Identify mandatory MVP requirements.
+- Separate Phase 2 enhancements from mandatory requirements.
+- Identify user roles and permissions.
+- Create a requirements traceability matrix.
+- Define functional and non-functional requirements.
+- Identify customer and administrator workflows.
+- Identify technical risks and business dependencies.
+- Define acceptance criteria for every feature.
+- Create a phased development roadmap.
+- Document assumptions and unresolved requirements.
+
+Create the following initial documents:
+
+- PROJECT_REQUIREMENTS.md
+- IMPLEMENTATION_PLAN.md
+- ARCHITECTURE.md
+- DESIGN.md
+- DATABASE_SCHEMA.md
+- TASKS.md
+
+Do not begin large-scale implementation until the architecture and implementation plan are established.
+
+---
+
+### 5. TECHNOLOGY STACK
+
+Use the following proposed stack, subject to compatibility and VIRELEO approval.
+
+#### Frontend
+
+- Next.js with App Router
+- React
+- TypeScript with strict mode
+- Tailwind CSS
+- Customized Shadcn UI components
+- Lucide icons
+- React Hook Form
+- Zod validation
+- TanStack Query where appropriate
+- Zustand for guest cart state where necessary
+- Recharts for administrative analytics
+- Framer Motion only for meaningful, restrained interactions
+
+#### Backend
+
+- Node.js
+- Express.js
+- TypeScript
+- REST API architecture
+- Zod request validation
+- Prisma ORM
+- Secure session-based authentication
+- Argon2id or bcrypt password hashing
+- Structured logging
+- Rate limiting
+- OpenAPI/Swagger documentation
+
+#### Database
+
+- PostgreSQL
+- Prisma migrations
+- Relational database constraints
+- Transaction-based order processing
+
+#### File Storage
+
+- Private object storage for payment proofs
+- Supabase Storage or an approved equivalent
+- Public or appropriately accessible storage for approved product images
+- Short-lived signed URLs or authenticated endpoints for private payment proof access
+
+#### Testing
+
+- Vitest or Jest
+- Supertest
+- Playwright
+- Axe accessibility testing
+- Postman
+
+#### DevOps
+
+- Git and GitHub
+- GitHub Actions
+- Docker where beneficial
+- Vercel for frontend deployment
+- Render or an approved Node.js hosting service for backend deployment
+- Managed PostgreSQL
+- Environment-specific configuration
+
+Use stable, mutually compatible package versions. Do not assume that the latest version of every dependency is compatible.
+
+Avoid unnecessary dependencies and microservices.
+
+---
+
+### 6. SOFTWARE ARCHITECTURE
+
+Implement a modular monolith with clear frontend, backend and database boundaries.
+
+Suggested project structure:
+
+```text
+auremist-perfumery/
+├── apps/
+│   ├── storefront/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   ├── services/
+│   │   ├── stores/
+│   │   └── styles/
+│   └── api/
+│       ├── src/
+│       │   ├── config/
+│       │   ├── middleware/
+│       │   ├── modules/
+│       │   ├── services/
+│       │   ├── utils/
+│       │   └── app.ts
+│       ├── prisma/
+│       └── tests/
+├── packages/
+│   └── shared/
+├── docs/
+├── tests/
+├── .github/
+│   └── workflows/
+├── .env.example
+├── docker-compose.yml
+├── AGENTS.md
+└── README.md
+```
+
+Adapt this structure to the actual project complexity.
+
+Follow:
+
+- Separation of concerns
+- SOLID principles where applicable
+- DRY, KISS and YAGNI
+- Type safety
+- Consistent naming conventions
+- Reusable components
+- Centralized configuration
+- Feature-based organization
+- Proper dependency management
+- Clear business logic boundaries
+
+Avoid excessive abstraction, unnecessary wrapper functions and enterprise patterns that do not provide measurable benefits.
+
+---
+
+### 7. PREMIUM BRAND DESIGN SYSTEM
+
+Create an original luxury fragrance shopping experience.
+
+The design should feel like a premium editorial perfume boutique, not a generic SaaS dashboard or AI-generated landing page.
+
+#### Brand personality
+
+- Elegant
+- Sensory
+- Refined
+- Modern
+- Confident
+- Sophisticated
+- Approachable
+
+#### Suggested color palette
+
+- Warm Ivory: #F7F3EB
+- Deep Plum: #422638
+- Charcoal: #252321
+- Muted Gold: #B39A68
+- Soft Sand: #E6DDD0
+- Warm White: #FFFCF7
+
+Validate all text and background combinations for accessibility.
+
+#### Typography
+
+Use a maximum of two font families.
+
+Suggested combination:
+
+- Editorial headings: Cormorant Garamond
+- Body and interface text: Manrope
+
+Choose alternative licensed fonts if they provide better readability and performance.
+
+#### Visual direction
+
+- Large editorial perfume photography
+- Refined typography
+- Carefully composed asymmetric layouts
+- Subtle borders
+- Consistent spacing
+- Restrained use of gold
+- Elegant product image galleries
+- Strong visual hierarchy
+- Meaningful product storytelling
+- Premium packaging imagery
+- Distinctive collection pages
+- Mobile-first layouts
+
+#### Strictly avoid generic AI design patterns
+
+- Purple and blue gradient backgrounds
+- Excessive glassmorphism
+- Neon glow effects
+- Repetitive bento grids
+- Excessively rounded cards
+- Random decorative shapes
+- Unnecessary floating elements
+- Generic startup hero sections
+- Excessive pill-shaped badges
+- Emoji-based interface icons
+- Identical layouts across every page
+- Unnecessary animations
+- Artificial testimonials
+- Fake customer statistics
+- Fake ratings
+- Generic AI-generated marketing language
+- Excessive use of words such as revolutionary, seamless, elevate and unlock
+- Default component-library appearance
+
+Do not use excessive whitespace that reduces usability.
+
+Create a reusable design system covering:
+
+- Colors
+- Typography
+- Spacing
+- Grid
+- Buttons
+- Inputs
+- Select controls
+- Product cards
+- Navigation
+- Tables
+- Dialogs
+- Toast notifications
+- Loading skeletons
+- Error states
+- Empty states
+- Focus states
+- Disabled states
+
+Document these decisions in DESIGN.md.
+
+---
+
+### 8. CUSTOMER STOREFRONT
+
+Implement the following public pages:
+
+- `/`
+- `/shop`
+- `/collections/[slug]`
+- `/products/[slug]`
+- `/cart`
+- `/checkout`
+- `/order-confirmation`
+- `/track-order`
+- `/about`
+- `/contact`
+- `/faq`
+- `/shipping-delivery`
+- `/returns-refunds`
+- `/privacy-policy`
+- `/terms-and-conditions`
+
+Protect order confirmation and tracking information using secure customer-specific access controls.
+
+#### Home page
+
+Create a premium homepage containing:
+
+- Announcement bar with approved store information
+- Responsive navigation
+- Editorial fragrance campaign
+- Shop Collection call-to-action
+- Featured perfumes
+- New arrivals
+- Best sellers
+- Curated fragrance collections
+- Fragrance storytelling
+- Brand philosophy
+- Gift collection
+- Genuine store commitments
+- Professional footer
+
+Use varied section compositions rather than repeating the same card grid throughout the homepage.
+
+Do not publish unsupported claims about authenticity, delivery speed, customer numbers or product performance.
+
+#### Shop page
+
+Implement:
+
+- Database-driven product catalogue
+- Search by name, collection and fragrance family
+- Search suggestions where practical
+- Category filters
+- Price range filters
+- Fragrance family filters
+- Concentration filters
+- Size filters
+- Audience filters
+- Stock availability filters
+- Sorting
+- Pagination or load-more
+- Mobile filter drawer
+- Clear filters action
+- Helpful no-results state
+
+Sorting options:
+
+- Featured
+- Newest
+- Price: Low to High
+- Price: High to Low
+
+#### Collections
+
+Support configurable collections such as:
+
+- Men
+- Women
+- Unisex
+- Oud
+- Fresh
+- Floral
+- Woody
+- Best Sellers
+- Gifts
+
+Allow administrators to manage collection visibility and featured products.
+
+---
+
+### 9. PRODUCT DETAIL EXPERIENCE
+
+Every product must have a unique, stable, database-driven product URL.
+
+Clicking a product image, name or View Details action must open the correct product.
+
+Each product detail page must contain:
+
+- Product name
+- Product SKU
+- Original description
+- High-quality image gallery
+- Image thumbnails
+- Image zoom where practical
+- Regular price
+- Sale price when applicable
+- Available bottle sizes
+- Variant-specific stock
+- Variant-specific pricing
+- Quantity selector
+- Add to Cart
+- Fragrance family
+- Concentration
+- Top notes
+- Heart notes
+- Base notes
+- Longevity when supported
+- Projection and sillage when supported
+- Recommended season
+- Recommended occasion
+- Intended audience
+- Usage and care guidance
+- Delivery and returns information
+
+Present fragrance notes using a refined three-layer visual composition.
+
+When the customer changes the bottle size:
+
+- Update price.
+- Update SKU.
+- Update stock.
+- Update availability.
+- Preserve the correct product identity.
+
+Disable Add to Cart for unavailable variants.
+
+Never use a shared hardcoded product detail page.
+
+Use approved or licensed product photography. Maintain asset source and license information.
+
+Prepare 8–12 realistic, clearly labelled demonstration perfumes unless approved catalogue data is provided.
+
+Do not invent commercial performance claims or present demonstration products as genuine products.
+
+---
+
+### 10. SHOPPING CART AND COUPONS
+
+Implement a persistent guest shopping cart.
+
+Required features:
+
+- Add products from catalogue and product pages
+- Store product and variant IDs
+- Increase and decrease quantity
+- Remove products
+- Prevent quantities exceeding stock
+- Persist cart across refresh and navigation
+- Display selected bottle size
+- Display current unit price
+- Display line totals
+- Display item subtotal
+- Apply and remove coupons
+- Display discount savings
+- Display delivery fee or indicate that it will be calculated at checkout
+- Display final payable amount
+
+The browser must never be treated as a trusted source for prices, discounts or stock.
+
+#### Coupon rules
+
+Support:
+
+- Percentage discounts
+- Fixed-amount discounts
+- Minimum order amount
+- Start and expiration dates
+- Usage limits
+- Active and inactive status
+- Product/category restrictions
+- Duplicate usage prevention
+- Maximum discount where configured
+
+Validate every coupon on the backend.
+
+Calculate discounts only against eligible items. Do not discount delivery fees unless explicitly configured.
+
+Grand Total = Item Subtotal − Valid Discount + Delivery Fee
+
+Use integer minor units or an appropriate fixed-precision decimal representation for money. Do not use unsafe floating-point arithmetic for financial calculations.
+
+---
+
+### 11. GUEST CHECKOUT
+
+Customers must be able to purchase without registering or logging in.
+
+Checkout fields:
+
+- Full name
+- Mobile number
+- Optional email
+- Province or region
+- City
+- Area
+- Full delivery address
+- Optional postal code
+- Optional landmark
+- Optional alternate contact number
+- Optional delivery instructions
+- Payment method
+- Payment proof when applicable
+
+Validate Pakistan mobile number formats.
+
+Allow customers to select only supported delivery zones.
+
+Display:
+
+- Ordered products
+- Selected variants
+- Quantity
+- Subtotal
+- Discount
+- Shipping fee
+- Final total in PKR
+- Estimated delivery window
+- COD availability
+
+Provide inline validation and clear error messages.
+
+Prevent duplicate order submission.
+
+Do not show a successful order confirmation until the backend has committed the order to the database.
+
+---
+
+### 12. MANDATORY PAYMENT REQUIREMENTS
+
+The checkout must contain exactly two top-level payment options.
+
+#### Option 1: Cash on Delivery
+
+- Customer pays at delivery.
+- No screenshot required.
+- Initial payment status: COD Payment Due.
+- Do not mark payment as collected before delivery or collection confirmation.
+- Respect COD availability by delivery zone.
+
+#### Option 2: Other Payment Methods
+
+Allow the customer to select:
+
+- Easypaisa
+- JazzCash
+
+The payment recipient number supplied by the documentation is:
+
++92 321 577 2078
+
+Store this number in administrator-configurable store settings. Do not hardcode it into application components.
+
+Display:
+
+- Selected payment provider
+- Recipient mobile number
+- Exact payable amount in PKR
+- Manual transfer instructions
+- Copy-number action
+- Optional transaction reference
+- Required payment screenshot upload
+- Screenshot preview
+- Replace-file action
+
+Accepted formats:
+
+- JPG
+- JPEG
+- PNG
+
+Default maximum file size: 5 MB, configurable by authorized administrators.
+
+The screenshot must be stored privately.
+
+After submission:
+
+- Create the order.
+- Generate a unique order number.
+- Set payment status to Awaiting Verification.
+- Create a new-order notification.
+- Display the customer confirmation.
+
+The administrator must independently verify actual receipt of funds in the relevant payment account.
+
+A screenshot alone must never automatically mark an order as paid.
+
+Allow authorized administrators to mark payments as:
+
+- Awaiting Verification
+- Needs Review
+- Verified/Paid
+- Rejected
+
+Record reviewer identity, review timestamp and review notes.
+
+Prevent dispatch of prepaid orders until payment has been independently verified.
+
+#### Prohibited payment integrations
+
+Do not integrate:
+
+- Stripe
+- PayPal
+- Credit cards
+- Debit cards
+- Razorpay
+- Unapproved payment gateways
+- Unapproved bank APIs
+
+Do not perform real transfers during development or testing.
+
+---
+
+### 13. ORDER PROCESSING ENGINE
+
+Implement reliable, transaction-based order processing.
+
+When a customer places an order:
+
+1. Validate customer information.
+2. Validate delivery coverage.
+3. Validate payment selection.
+4. Validate required payment proof.
+5. Fetch current product and variant data.
+6. Validate stock availability.
+7. Recalculate product prices.
+8. Validate coupon eligibility.
+9. Calculate delivery charges.
+10. Calculate final payable amount.
+11. Generate a unique order number.
+12. Save customer and delivery information.
+13. Save order details.
+14. Save immutable order-item snapshots.
+15. Save payment information.
+16. Reserve or deduct stock according to the documented inventory policy.
+17. Update coupon usage.
+18. Create order status history.
+19. Create the owner notification.
+20. Commit the database transaction.
+21. Return successful order confirmation.
+
+Use appropriate database transactions, concurrency controls and idempotency protection.
+
+Prevent:
+
+- Duplicate orders
+- Overselling
+- Negative inventory
+- Coupon abuse
+- Price manipulation
+- Partial order records
+- Unauthorized payment status changes
+
+Handle failed transactions safely and clean up orphaned payment proof uploads.
+
+Preserve historical product names, SKUs, selected sizes, prices and quantities even when products are subsequently edited or archived.
+
+---
+
+### 14. SHIPPING AND DELIVERY
+
+Implement configurable shipping management.
+
+Administrator settings must support:
+
+- Provinces
+- Cities
+- Delivery zones
+- Excluded areas
+- Delivery charges
+- Free-delivery threshold where approved
+- Approved surcharges
+- COD availability by zone
+- Dispatch estimates
+- Estimated delivery ranges
+- Courier information
+- Tracking URLs
+
+Do not invent courier partnerships, shipping fees or guaranteed delivery dates.
+
+Provide clearly labelled demonstration shipping settings until management supplies approved values.
+
+Order fulfilment statuses:
+
+- Order Received
+- Payment Pending Verification
+- Confirmed
+- Processing
+- Packed
+- Ready to Dispatch
+- Shipped
+- Out for Delivery
+- Delivered
+- Delivery Failed
+- Returned
+- Cancelled
+
+Maintain payment status separately from fulfilment status.
+
+Validate permitted status transitions on the backend.
+
+Support courier name, consignment number, tracking URL, dispatch date, delivery outcome and internal notes.
+
+Customer tracking must display an accurate status timeline.
+
+Do not claim live courier tracking unless an actual approved integration exists.
+
+---
+
+### 15. OWNER AND ADMIN DASHBOARD
+
+Build a professional, protected administrative workspace.
+
+Required routes may include:
+
+- `/admin/login`
+- `/admin/dashboard`
+- `/admin/orders`
+- `/admin/orders/[id]`
+- `/admin/products`
+- `/admin/products/new`
+- `/admin/products/[id]/edit`
+- `/admin/categories`
+- `/admin/inventory`
+- `/admin/payments`
+- `/admin/coupons`
+- `/admin/shipping`
+- `/admin/notifications`
+- `/admin/reports`
+- `/admin/settings`
+- `/admin/audit-logs`
+
+Use a functional operations-oriented design rather than excessive decorative dashboard cards.
+
+#### Dashboard overview
+
+Display actual database-derived information:
+
+- Total orders
+- New and unread orders
+- Revenue with a clearly defined calculation
+- Average order value
+- Pending payment verification
+- Processing orders
+- Delivered orders
+- Cancelled orders
+- Low-stock products
+- Best-selling perfumes
+- Recent activity
+- Date-range filters
+
+Clearly distinguish demonstration orders from real orders.
+
+Do not use fabricated analytics.
+
+#### Order management
+
+Provide:
+
+- Search by order number
+- Search by customer name
+- Search by mobile number
+- Date filters
+- Payment method filters
+- Payment status filters
+- Fulfilment status filters
+- Order detail view
+- Customer information
+- Full delivery address
+- Product and variant snapshots
+- Coupon information
+- Delivery fee
+- Grand total
+- Payment proof preview
+- Internal notes
+- Shipment information
+- Status history
+- Cancellation handling
+
+#### Product management
+
+Provide:
+
+- Create products
+- Edit products
+- Archive or deactivate products
+- Safe deletion where appropriate
+- Manage images
+- Manage categories
+- Manage fragrance notes
+- Manage variants
+- Manage prices
+- Manage sale prices
+- Manage inventory
+- Manage featured products
+
+Preserve historical order records when products are removed.
+
+#### Inventory management
+
+Provide:
+
+- Variant-level stock
+- Low-stock thresholds
+- Out-of-stock alerts
+- Stock adjustments
+- Stock movement history where practical
+- Cancellation-related stock restoration
+
+#### Payment management
+
+Provide:
+
+- Pending verification queue
+- Secure screenshot preview
+- Transaction reference
+- Payment provider
+- Amount
+- Approve payment
+- Reject payment
+- Request review
+- Reviewer information
+- Audit history
+
+#### Notifications
+
+Create a persistent dashboard notification immediately after every successfully committed order.
+
+Provide:
+
+- Unread notification count
+- New-order inbox
+- Read/unread controls
+- Direct link to the corresponding order
+- Notification timestamps
+
+Use reliable polling or another appropriate update mechanism.
+
+Do not require the owner to check an external spreadsheet.
+
+#### Reports and exports
+
+Provide core reporting from actual saved records.
+
+Implement restricted CSV exports where practical and approved. Prevent spreadsheet formula injection.
+
+Never export passwords, payment proof files or unnecessary customer information.
+
+---
+
+### 16. DATABASE ENGINEERING
+
+Create an ER diagram before implementing database migrations.
+
+Design the following entities where necessary:
+
+- AdminUser
+- AdminSession
+- Customer
+- Category
+- Product
+- ProductVariant
+- ProductImage
+- Coupon
+- CouponRedemption
+- Order
+- OrderItem
+- Payment
+- PaymentProof
+- ShippingZone
+- Shipment
+- OrderStatusHistory
+- InventoryMovement
+- OwnerNotification
+- StoreSettings
+- AuditLog
+
+Add guest cart database entities only if required by the chosen persistence strategy.
+
+Database requirements:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Unique product slugs
+- Unique SKUs where applicable
+- Unique order numbers
+- Non-negative stock constraints
+- Appropriate monetary data types
+- Indexed search fields
+- Indexed order status fields
+- Indexed timestamps
+- Referential integrity
+- Migration history
+- Seed data
+- Backup and recovery documentation
+
+Preserve order-item snapshots.
+
+Use transactions for order creation, stock updates and coupon usage.
+
+Do not introduce unnecessary database tables.
+
+---
+
+### 17. REST API REQUIREMENTS
+
+Use a consistent versioned API structure such as `/api/v1`.
+
+Implement and document endpoints for:
+
+#### Products
+
+- GET /products
+- GET /products/:slug
+- GET /categories
+- GET /collections/:slug
+
+#### Cart and pricing
+
+- POST /cart/quote
+- POST /coupons/validate
+
+#### Shipping
+
+- GET /shipping/coverage
+- POST /shipping/quote
+
+#### Orders
+
+- POST /orders
+- Protected order confirmation endpoint
+- Protected customer order tracking endpoint
+
+#### Authentication
+
+- POST /admin/login
+- POST /admin/logout
+- GET /admin/session
+
+#### Admin operations
+
+- GET /admin/dashboard
+- GET /admin/orders
+- GET /admin/orders/:id
+- PATCH /admin/orders/:id/status
+- CRUD /admin/products
+- CRUD /admin/categories
+- CRUD /admin/coupons
+- CRUD /admin/shipping-zones
+- GET /admin/inventory
+- POST /admin/inventory/adjustments
+- GET /admin/notifications
+- PATCH /admin/notifications/:id/read
+- GET /admin/reports
+- GET /admin/settings
+- PATCH /admin/settings
+- GET /admin/audit-logs
+
+#### Payments and shipments
+
+- Secure payment proof upload endpoint
+- Protected payment proof retrieval endpoint
+- PATCH /admin/payments/:id/verify
+- PATCH /admin/payments/:id/reject
+- PATCH /admin/payments/:id/review
+- POST /admin/orders/:id/shipment
+- PATCH /admin/shipments/:id
+
+Adapt endpoint names to the final architecture.
+
+Implement:
+
+- Request validation
+- Consistent HTTP status codes
+- Structured error responses
+- Pagination
+- Filtering
+- Sorting
+- Authentication
+- Authorization
+- Rate limiting
+- OpenAPI documentation
+
+Do not fabricate API responses or use static JSON as a replacement for database integration.
+
+---
+
+### 18. SECURITY AND PRIVACY
+
+Follow applicable OWASP security recommendations.
+
+Protect against:
+
+- SQL injection
+- Cross-site scripting
+- CSRF
+- Broken access control
+- IDOR
+- Session hijacking
+- Brute-force attacks
+- Insecure file uploads
+- API abuse
+- Price manipulation
+- Sensitive data exposure
+- Dependency vulnerabilities
+
+Implement:
+
+- Secure password hashing
+- HttpOnly and Secure session cookies in production
+- Appropriate SameSite and CSRF protection
+- Session expiration
+- Secure logout
+- Server-side authorization
+- Login rate limiting
+- Restricted CORS configuration
+- Security headers
+- Environment-based secrets
+- HTTPS in production
+- Safe input and output handling
+- Private payment proof storage
+- Actual file-type validation
+- File-size validation
+- Randomized safe filenames
+- Audit logging
+- Secure customer order lookup
+
+Use a high-entropy order access token or another verified customer-specific access mechanism.
+
+An order number alone must not expose customer information.
+
+Do not expose private payment screenshots through predictable public URLs.
+
+Do not log passwords, payment screenshots, authentication tokens or unnecessary personal information.
+
+Document retention and deletion requirements for management approval.
+
+Never commit secrets or production credentials to GitHub.
+
+---
+
+### 19. SEO, ACCESSIBILITY AND PERFORMANCE
+
+#### SEO
+
+Implement:
+
+- Unique page titles
+- Meta descriptions
+- Canonical URLs
+- Open Graph metadata
+- Clean product slugs
+- Sitemap
+- Robots configuration
+- Accurate Product structured data
+- Breadcrumb structured data
+- Semantic heading hierarchy
+
+Do not expose private admin or customer order routes in public crawl files.
+
+Do not invent review ratings or product availability in structured data.
+
+#### Accessibility
+
+Target WCAG 2.2 AA where practical.
+
+Implement:
+
+- Keyboard navigation
+- Visible focus indicators
+- Accessible dialogs
+- Accessible mobile navigation
+- Proper form labels
+- Meaningful alternative text
+- Sufficient color contrast
+- Screen-reader announcements
+- Reduced-motion support
+- Accessible validation messages
+
+#### Performance
+
+Optimize:
+
+- Image dimensions
+- WebP or AVIF delivery
+- Lazy loading
+- JavaScript bundle size
+- Database queries
+- API response times
+- Server rendering
+- Public asset caching
+- Font loading
+- Core Web Vitals
+
+Use caching only where appropriate. Do not cache private customer or administrative responses publicly.
+
+Measure performance before claiming optimization success.
+
+---
+
+### 20. PHASE 2 — ADVANCED FEATURES
+
+Do not implement Phase 2 features until the MVP has been completed and VIRELEO has approved the additional scope.
+
+Possible approved enhancements:
+
+- Wishlist
+- Save for later
+- Recently viewed products
+- Related perfumes
+- Product quick view
+- Perfume comparison
+- Perfume Finder quiz
+- Personalized recommendations
+- Customer accounts
+- Saved addresses
+- Customer order history
+- Verified-purchase reviews
+- Review moderation
+- Gift wrapping
+- Gift messages
+- Email notifications
+- WhatsApp notifications
+- Expanded analytics
+- Advanced reporting
+
+The Perfume Finder must initially use transparent rule-based matching against administrator-configured fragrance tags, occasion, season and intensity preferences.
+
+Do not introduce LLMs, chatbots, AI recommendations or external AI APIs unless explicitly approved.
+
+Do not add unnecessary features simply because they are technically possible.
+
+---
+
+### 21. PROFESSIONAL CODE QUALITY
+
+Write readable, maintainable source code.
+
+Requirements:
+
+- Descriptive variable names
+- Meaningful function names
+- Consistent file naming
+- Small, focused functions
+- Clear business logic
+- Appropriate comments explaining non-obvious decisions
+- Strict TypeScript
+- ESLint
+- Consistent formatting
+- Reusable validation schemas
+- Centralized configuration
+- Proper error handling
+- Minimal duplication
+
+Avoid:
+
+- Unnecessary generated boilerplate
+- Excessive explanatory comments
+- Dead code
+- Unused imports
+- Unused dependencies
+- Unnecessary wrapper components
+- Massive files
+- Excessive abstraction
+- Placeholder functions
+- Fake data responses
+- Empty catch blocks
+- Suppressed errors
+- Unjustified TypeScript `any`
+- Hardcoded business values
+- Non-functional UI controls
+
+Do not fabricate human authorship, development history or test results. Maintain accurate project documentation and follow VIRELEO's AI-assistance disclosure requirements.
+
+---
+
+### 22. TESTING AND QUALITY ASSURANCE
+
+Use systematic testing and debugging practices.
+
+Implement:
+
+- Unit tests
+- Integration tests
+- API tests
+- End-to-end tests
+- Authentication tests
+- Authorization tests
+- Database transaction tests
+- File upload tests
+- Accessibility tests
+- Responsive design tests
+- Security tests
+- Performance tests where practical
+
+Mandatory test scenarios:
+
+1. Each perfume opens its correct detail page.
+2. Changing variants updates price and stock.
+3. Out-of-stock variants cannot be purchased.
+4. Cart quantities persist correctly.
+5. Valid coupons calculate correctly.
+6. Invalid and expired coupons are rejected.
+7. Unsupported delivery zones are rejected.
+8. Delivery fees are calculated correctly.
+9. COD checkout works without payment proof.
+10. Manual payment checkout requires proof.
+11. Invalid file types are rejected.
+12. Oversized files are rejected.
+13. Payment screenshots remain private.
+14. Orders are permanently saved.
+15. Unique order numbers are generated.
+16. Duplicate submissions do not create duplicate orders.
+17. Concurrent orders cannot oversell inventory.
+18. Owner notifications appear after successful orders.
+19. Admin can open complete order records.
+20. Manual payments remain pending until verified.
+21. Unverified prepaid orders cannot be dispatched.
+22. Admin can update shipping and delivery status.
+23. Unauthorized users cannot access admin routes.
+24. Customers cannot access other customers' orders.
+25. Historical order snapshots remain unchanged after product edits.
+26. Cancellation restores stock according to the approved policy.
+27. Analytics match database records.
+28. Report exports exclude private proof files.
+29. Mobile navigation works correctly.
+30. Keyboard-only checkout works correctly.
+
+Also implement the applicable test cases from the original VIRELEO documentation.
+
+Never claim a test passed unless it was actually executed successfully.
+
+---
+
+### 23. BROWSER INSPECTION AND VISUAL REFINEMENT
+
+Use Playwright or available browser automation tools to inspect the running application.
+
+Test at:
+
+- 360px mobile
+- 390px mobile
+- 768px tablet
+- 1024px laptop
+- 1440px desktop
+- 1920px desktop
+
+Capture and inspect screenshots of:
+
+- Homepage
+- Shop page
+- Collection page
+- Product detail page
+- Cart
+- Checkout
+- Payment proof upload
+- Order confirmation
+- Order tracking
+- Admin dashboard
+- Order details
+- Payment verification
+- Product management
+- Inventory management
+
+Check:
+
+- Typography
+- Spacing
+- Alignment
+- Image quality
+- Contrast
+- Responsive behavior
+- Horizontal overflow
+- Navigation
+- Button functionality
+- Loading states
+- Error states
+- Console errors
+- Broken images
+- Layout shifts
+
+Fix discovered problems before marking a feature complete.
+
+Conduct a final visual audit using Taste Skill, UI/UX Pro Max and Impeccable principles.
+
+The final website must have its own coherent visual identity and must not resemble an unchanged component-library template.
+
+---
+
+### 24. DOCUMENTATION
+
+Maintain the following files where appropriate:
+
+- README.md
+- AGENTS.md
+- PROJECT_REQUIREMENTS.md
+- ARCHITECTURE.md
+- DESIGN.md
+- DATABASE_SCHEMA.md
+- API_DOCUMENTATION.md
+- IMPLEMENTATION_PLAN.md
+- TASKS.md
+- TESTING.md
+- SECURITY.md
+- DEPLOYMENT.md
+- CHANGELOG.md
+- .env.example
+
+Include:
+
+- Project overview
+- Technology stack
+- Architecture diagram
+- ER diagram
+- Folder structure
+- Installation instructions
+- Environment variable descriptions
+- Database migration commands
+- Seed commands
+- API documentation
+- Customer workflow
+- Administrator workflow
+- Test instructions
+- Actual test results
+- Security decisions
+- Deployment instructions
+- Known limitations
+- Asset licenses
+- Remaining tasks
+
+Keep documentation synchronized with the actual implementation.
+
+---
+
+### 25. GIT AND DEVOPS
+
+Follow professional version-control practices.
+
+Implement:
+
+- Meaningful commit messages
+- Small, focused commits
+- Appropriate .gitignore
+- Environment-specific configuration
+- Automated linting
+- Type checking
+- Automated testing
+- Production build validation
+- GitHub Actions CI pipeline
+- Database migration strategy
+- Health-check endpoint
+- Structured error logging
+- Backup and restoration documentation
+
+Use Docker for local dependencies where beneficial.
+
+Do not create fabricated historical commits or misleading contributor information.
+
+Do not publish confidential VIRELEO documentation, private customer information, credentials or payment screenshots to a public repository.
+
+Deploy only to approved hosting environments.
+
+---
+
+### 26. MANDATORY DEVELOPMENT ROADMAP
+
+Follow the four-week structure defined in the VIRELEO documentation.
+
+#### Week 1 — Discovery and UI/UX
+
+- Requirements analysis
+- Specification
+- Sitemap
+- User journeys
+- Wireframes
+- Brand identity
+- Design system
+- Database design
+- Technical architecture
+- Product data template
+
+#### Week 2 — Storefront
+
+- Project initialization
+- Homepage
+- Navigation
+- Product catalogue
+- Search and filters
+- Collection pages
+- Dedicated product pages
+- Product galleries
+- Variant selection
+- Add to Cart
+
+#### Week 3 — Commerce
+
+- Shopping cart
+- Coupon engine
+- Shipping configuration
+- Delivery quote
+- Guest checkout
+- COD
+- Easypaisa/JazzCash
+- Secure proof upload
+- Transactional order creation
+- Persistent order records
+- Owner notifications
+
+#### Week 4 — Administration and QA
+
+- Admin authentication
+- Dashboard
+- Product management
+- Inventory management
+- Order management
+- Coupon management
+- Payment verification
+- Shipping and tracking
+- Reporting
+- Security review
+- Automated testing
+- Browser inspection
+- Documentation
+- Deployment preparation
+- Final handover
+
+Implement incrementally.
+
+At the end of each milestone:
+
+- Run relevant tests.
+- Run linting.
+- Run type checking.
+- Verify the application builds.
+- Inspect affected pages.
+- Update TASKS.md.
+- Record completed work.
+- Record known issues.
+- Identify the next implementation step.
+
+Do not move forward with unresolved critical failures.
+
+---
+
+### 27. PROJECT EVALUATION CRITERIA
+
+Optimize the implementation against VIRELEO's evaluation criteria:
+
+- Premium UI/UX and responsive design: 20 marks
+- Catalogue and product experience: 15 marks
+- Commerce, payment and delivery: 20 marks
+- Owner dashboard and operations: 15 marks
+- Advanced discovery and retention: 10 marks, subject to approved Phase 2 scope
+- Technical quality, SEO and security: 15 marks
+- Documentation, testing and handover: 5 marks
+
+Total: 100 marks.
+
+Prioritize mandatory functionality and verified quality before optional enhancements.
+
+---
+
+### 28. FINAL DELIVERABLES
+
+Deliver:
+
+- Complete working application
+- Professional premium storefront
+- Secure owner dashboard
+- Functional backend APIs
+- PostgreSQL database schema
+- Database migrations
+- Clearly labelled demonstration data
+- Product asset license information
+- ER diagram
+- Architecture diagram
+- OpenAPI documentation
+- Automated tests
+- Actual test execution results
+- Responsive screenshots
+- Security review
+- Performance review
+- Setup instructions
+- Deployment instructions
+- Environment configuration template
+- Approved repository
+- Live deployment URL when deployment is authorized
+- Secure administrator credential handover
+- Known limitations and unresolved requirements
+
+Do not claim deployment, production readiness or completed functionality unless supported by actual verification.
+
+---
+
+### 29. STRICT DEVELOPMENT RULES
+
+- Do not blindly generate the entire application in one step.
+- Do not create a static frontend pretending to be a full-stack application.
+- Do not create fake buttons or fake interactions.
+- Do not use hardcoded product records in production routes.
+- Do not create fake payment verification.
+- Do not fabricate customer reviews or analytics.
+- Do not trust client-side financial calculations.
+- Do not expose private files.
+- Do not invent shipping charges.
+- Do not introduce unapproved payment gateways.
+- Do not implement Phase 2 before approval.
+- Do not add AI functionality unless explicitly required.
+- Do not install unnecessary dependencies.
+- Do not overwrite working functionality without understanding its dependencies.
+- Do not suppress errors to make builds appear successful.
+- Do not leave critical functionality incomplete.
+- Do not expose secrets.
+- Do not fabricate test results.
+- Do not copy competitor branding, assets or descriptions.
+- Do not sacrifice usability for decorative design.
+
+Prioritize functionality, security, simplicity, maintainability, accessibility and genuine engineering quality.
+
+---
+
+### 30. INITIAL EXECUTION INSTRUCTIONS
+
+Start now.
+
+First, inspect the existing project directory and attached VIRELEO documentation.
+
+Then:
+
+1. Identify available development skills and tools.
+2. Review the listed GitHub resources.
+3. Extract mandatory requirements from the documentation.
+4. Create a requirements traceability matrix.
+5. Identify unresolved business decisions.
+6. Select and justify the final technology stack.
+7. Create the implementation roadmap.
+8. Design the system architecture.
+9. Generate the database ER diagram.
+10. Establish the AUREMIST visual design system.
+11. Create the initial project structure.
+12. Implement the application incrementally.
+13. Run automated tests and inspect browser screenshots.
+14. Fix discovered issues.
+15. Prepare accurate documentation and deployment instructions.
+
+Ask for clarification only when a missing business decision prevents safe or correct implementation. For reversible technical decisions, choose a reasonable approach and document the assumption.
+
+Use persistent planning files to maintain context across development sessions.
+
+At the end of every implementation phase, report:
+
+- Completed features
+- Files created or modified
+- Tests actually executed
+- Test results
+- Known issues
+- Assumptions
+- Next steps
+
+The final application must be a distinctive, professionally engineered luxury perfume e-commerce platform that satisfies the approved VIRELEO project documentation.
+
+Begin with requirements analysis and architecture planning, then proceed with implementation.
