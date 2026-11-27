@@ -376,7 +376,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AUREMIST Perfumery server listening on http://0.0.0.0:${PORT}`);
+    console.log(`AUREMIST Perfumery server listening on http://localhost:${PORT} (0.0.0.0:${PORT})`);
   });
 }
 
